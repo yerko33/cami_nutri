@@ -21,12 +21,12 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#F7F1E7] via-[#EFE5D5] to-[#E88D67]/25 p-6 text-center text-[#2F2A26] ${className}`}
+        className={`flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#F4F6EE] via-[#E7EDDF] to-[#FFEDD4] p-6 text-center text-[#10362A] ${className}`}
       >
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#5A7D5A]/15 text-[#436143]">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#10362A]/10 text-[#10362A]">
           <Utensils className="h-5 w-5" aria-hidden="true" />
         </div>
-        <p className="font-display text-sm font-bold text-[#2F2A26]">{fallbackTitle}</p>
+        <p className="font-display text-sm font-bold text-[#10362A]">{fallbackTitle}</p>
       </div>
     );
   }
