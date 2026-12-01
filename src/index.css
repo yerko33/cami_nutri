@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-cream: #FFFBF5;
+  --color-cream-soft: #F7F1E7;
+  --color-olive: #5A7D5A;
+  --color-olive-deep: #436143;
+  --color-peach: #E88D67;
+  --color-peach-text: #A34E2B;
+  --color-ink: #2F2A26;
+  --color-ink-muted: #5C534C;
+}
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FFFBF5;
+    color: #2F2A26;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Tactile button press (Emil Kowalski RECIPES.md) */
+.btn-press {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    opacity 150ms ease;
+}
+
+.btn-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Pointer-gated hover lift for desktop fine pointers only */
+@media (hover: hover) and (pointer: fine) {
+  .hover-surface {
+    transition:
+      transform 220ms var(--ease-out),
+      border-color 200ms ease,
+      box-shadow 220ms var(--ease-out);
+  }
+
+  .hover-surface:hover {
+    transform: translateY(-2px);
+    border-color: rgba(47, 42, 38, 0.2);
+  }
+}
+
+/* Crossfade + gentle blur seam masking for dynamic tab panels */
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-enter {
+  animation: panelEnter 220ms var(--ease-out) forwards;
+}
+
+/* Non-uniform marketing stagger entrance */
+@keyframes staggerEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stagger-item {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: staggerEnter 280ms var(--ease-out) forwards;
+}
+
+.stagger-item:nth-child(1) { animation-delay: 0ms; }
+.stagger-item:nth-child(2) { animation-delay: 50ms; }
+.stagger-item:nth-child(3) { animation-delay: 90ms; }
+.stagger-item:nth-child(4) { animation-delay: 120ms; }
+
+@keyframes gentleFadeOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn-press:active:not(:disabled) {
+    transform: none;
+  }
+
+  .hover-surface:hover {
+    transform: none;
+  }
+
+  .animate-panel-enter,
+  .stagger-item {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: gentleFadeOnly 180ms ease forwards;
+  }
+
+  .stagger-item:nth-child(n) {
+    animation-delay: 0ms;
+  }
+}

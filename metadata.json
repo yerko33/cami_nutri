@@ -1,0 +1,6 @@
+{
+  "name": "La Cami Nutri — Nutricionista Materno-Infantil Online",
+  "description": "Asesorías nutricionales 100% online desde el embarazo hasta los 10 años, E-Book Papillas y BLW sin estrés y recursos prácticos de mamá a mamá con Nta. Camila Garrido.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
