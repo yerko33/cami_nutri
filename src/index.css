@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --color-cream: #FFFBF5;
-  --color-cream-soft: #F7F1E7;
+  --color-cream-soft: #F4ECE0;
   --color-olive: #5A7D5A;
-  --color-olive-deep: #436143;
+  --color-olive-deep: #3A533A;
   --color-peach: #E88D67;
   --color-peach-text: #A34E2B;
   --color-ink: #2F2A26;
@@ -28,9 +28,15 @@
     scroll-padding-top: 5rem;
   }
 
-  h1, h2, h3, h4, .font-display {
+  h1, h2, h3, .font-display {
     font-family: var(--font-display);
+    font-variation-settings: "SOFT" 50, "WONK" 1;
   }
+}
+
+/* Subtle organic artisan paper grain overlay */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
 }
 
 /* Tactile button press (Emil Kowalski RECIPES.md) */
@@ -58,58 +64,28 @@
 
   .hover-surface:hover {
     transform: translateY(-2px);
-    border-color: rgba(47, 42, 38, 0.2);
+    border-color: rgba(47, 42, 38, 0.22);
+    box-shadow: 0 10px 28px -12px rgba(47, 42, 38, 0.14);
   }
 }
 
-/* Crossfade + gentle blur seam masking for dynamic tab panels */
-@keyframes panelEnter {
-  from {
-    opacity: 0;
-    filter: blur(2px);
-    transform: translateY(4px);
-  }
+/* Sequential SVG draw for confirmation checkmark */
+@keyframes drawStroke {
   to {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
+    stroke-dashoffset: 0;
   }
 }
 
-.animate-panel-enter {
-  animation: panelEnter 220ms var(--ease-out) forwards;
+.draw-circle {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: drawStroke 0.45s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
 }
 
-/* Non-uniform marketing stagger entrance */
-@keyframes staggerEnter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.stagger-item {
-  opacity: 0;
-  transform: translateY(8px);
-  animation: staggerEnter 280ms var(--ease-out) forwards;
-}
-
-.stagger-item:nth-child(1) { animation-delay: 0ms; }
-.stagger-item:nth-child(2) { animation-delay: 50ms; }
-.stagger-item:nth-child(3) { animation-delay: 90ms; }
-.stagger-item:nth-child(4) { animation-delay: 120ms; }
-
-@keyframes gentleFadeOnly {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.draw-check {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: drawStroke 0.35s cubic-bezier(0.645, 0.045, 0.355, 1) 0.35s forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -123,17 +99,12 @@
 
   .hover-surface:hover {
     transform: none;
+    box-shadow: none;
   }
 
-  .animate-panel-enter,
-  .stagger-item {
-    opacity: 1;
-    transform: none;
-    filter: none;
-    animation: gentleFadeOnly 180ms ease forwards;
-  }
-
-  .stagger-item:nth-child(n) {
-    animation-delay: 0ms;
+  .draw-circle,
+  .draw-check {
+    stroke-dashoffset: 0;
+    animation: none;
   }
 }

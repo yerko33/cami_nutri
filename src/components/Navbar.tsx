@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { motion, useScroll } from 'motion/react';
 import { LINKS } from '../data/content';
 import { Collapse } from './Collapse';
 
@@ -15,6 +16,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
+  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -57,7 +59,7 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         <a
           href="#inicio"
-          className="font-display text-xl font-extrabold tracking-tight text-[#2F2A26] whitespace-nowrap shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#436143] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFBF5]"
+          className="font-display text-xl font-bold tracking-tight text-[#2F2A26] whitespace-nowrap shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A533A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFBF5]"
         >
           La Cami Nutri
         </a>
@@ -72,7 +74,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? 'location' : undefined}
-                className={`text-sm font-medium underline-offset-4 transition-colors duration-150 hover:text-[#2F2A26] hover:underline whitespace-nowrap shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#436143] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFBF5] ${
+                className={`text-sm font-medium underline-offset-4 transition-colors duration-150 hover:text-[#2F2A26] hover:underline whitespace-nowrap shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A533A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFBF5] ${
                   isActive ? 'text-[#2F2A26] underline font-semibold' : 'text-[#5C534C]'
                 }`}
               >
@@ -87,7 +89,7 @@ export function Navbar() {
             href={LINKS.encuadradoProfile}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-press hidden sm:inline-flex items-center justify-center rounded-xl bg-[#436143] px-4 py-2 text-sm font-semibold text-white hover:bg-[#354E35] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#436143] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFBF5]"
+            className="btn-press hidden sm:inline-flex items-center justify-center rounded-xl bg-[#3A533A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2E432E] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A533A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFBF5]"
           >
             Agendar en Encuadrado
           </a>
@@ -99,12 +101,19 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             aria-label={mobileOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
-            className="btn-press inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[#2F2A26]/15 text-[#2F2A26] hover:bg-[#F7F1E7] md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#436143] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFBF5]"
+            className="btn-press inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[#2F2A26]/15 text-[#2F2A26] hover:bg-[#F4ECE0] md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A533A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFBF5]"
           >
             {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
+
+      {/* GPU-only reading progress hairline */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: scrollYProgress }}
+        className="h-[2px] w-full origin-left bg-[#A34E2B]/65"
+      />
 
       <div className="md:hidden">
         <Collapse open={mobileOpen} id="mobile-nav">
@@ -115,7 +124,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-[#2F2A26] transition-colors hover:bg-[#F7F1E7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#436143]"
+                  className="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-[#2F2A26] transition-colors hover:bg-[#F4ECE0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A533A]"
                 >
                   {item.label}
                 </a>
@@ -125,7 +134,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
-                className="btn-press mt-2 flex min-h-[44px] items-center justify-center rounded-xl bg-[#436143] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#354E35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#436143] focus-visible:ring-offset-2"
+                className="btn-press mt-2 flex min-h-[44px] items-center justify-center rounded-xl bg-[#3A533A] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#2E432E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3A533A] focus-visible:ring-offset-2"
               >
                 Agendar en Encuadrado
               </a>
